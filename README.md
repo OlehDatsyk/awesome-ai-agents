@@ -6,7 +6,7 @@ Each agent template is self-contained and documents its **purpose, architecture,
 
 ```
 awesome-ai-agents/
-├── README.md                     <- you are here
+├── README.md <- you are here
 ├── personal-assistant/
 ├── coding-agent/
 ├── research-agent/
@@ -102,7 +102,7 @@ A **multi-agent system** decomposes a task across multiple specialized agents th
 
 **Common topologies:**
 
-- **Orchestrator–Worker (Hub-and-Spoke):** A central agent plans and routes subtasks to specialist agents (e.g., `research-agent` spawning a "search worker" and a "summarizer worker").
+- **Orchestrator-Worker (Hub-and-Spoke):** A central agent plans and routes subtasks to specialist agents (e.g., `research-agent` spawning a "search worker" and a "summarizer worker").
 - **Sequential Pipeline:** Agents run in a fixed order, each consuming the previous agent's output (e.g., outline -> draft -> edit -> fact-check).
 - **Hierarchical:** Orchestrators manage sub-orchestrators, which manage workers - used for very large tasks (e.g., `marketing-agent` campaigns with content, SEO, and ads sub-teams).
 - **Peer-to-Peer / Debate:** Agents critique or negotiate with each other before converging on an answer (e.g., a "generator" and a "critic" agent).
@@ -299,21 +299,21 @@ A production-grade agent system typically looks like this:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                          Client Layer                           │
-│         (Web / Mobile / Voice / Slack / CLI interface)          │
-└───────────────────────────┬─────────────────────────────────────┘
+│                          Client Layer                            │
+│         (Web / Mobile / Voice / Slack / CLI interface)           │
+└───────────────────────────┬───────────────────────────────────────┘
                              │
-┌───────────────────────────▼─────────────────────────────────────┐
-│                        API Gateway / Auth                       │
-│         (rate limiting, authN/Z, request validation)            │
-└───────────────────────────┬─────────────────────────────────────┘
+┌───────────────────────────▼───────────────────────────────────────┐
+│                        API Gateway / Auth                         │
+│         (rate limiting, authN/Z, request validation)              │
+└───────────────────────────┬───────────────────────────────────────┘
                              │
-┌───────────────────────────▼─────────────────────────────────────┐
-│                     Orchestration Layer                         │
-│   - Agent Loop / Router (single vs multi-agent dispatch)        │
-│   - Planning module                                             │
-│   - Guardrails (input/output filtering, policy checks)          │
-└─────┬──────────────┬──────────────┬──────────────┬──────────────┘
+┌───────────────────────────▼───────────────────────────────────────┐
+│                     Orchestration Layer                            │
+│   - Agent Loop / Router (single vs multi-agent dispatch)          │
+│   - Planning module                                                │
+│   - Guardrails (input/output filtering, policy checks)            │
+└─────┬──────────────┬──────────────┬──────────────┬────────────────┘
       │              │              │              │
 ┌─────▼─────┐  ┌─────▼─────┐  ┌─────▼─────┐  ┌─────▼─────┐
 │  LLM API  │  │  Tool /   │  │  Memory   │  │   MCP     │
@@ -323,9 +323,9 @@ A production-grade agent system typically looks like this:
 └───────────┘  └─────┬─────┘  └───────────┘  └─────┬─────┘
                       │                             │
               ┌───────▼──────────────────────────────▼───────┐
-              │        External Systems / APIs / DBs         │
-              │  (email, calendar, GitHub, payment, search)  │
-              └──────────────────────────────────────────────┘
+              │        External Systems / APIs / DBs          │
+              │  (email, calendar, GitHub, payment, search)    │
+              └────────────────────────────────────────────────┘
 
                 Cross-cutting: Observability (tracing, logging,
                 cost/latency metrics), Evals (regression suite,
