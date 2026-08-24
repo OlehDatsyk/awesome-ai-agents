@@ -2,19 +2,19 @@
 
 ## Purpose
 
-A tutoring agent that helps a learner understand a topic through explanation, guided practice, and adaptive questioning — prioritizing understanding over simply supplying answers.
+A tutoring agent that helps a learner understand a topic through explanation, guided practice, and adaptive questioning - prioritizing understanding over simply supplying answers.
 
 **Target users:** students and self-learners across subjects (math, science, languages, programming).
 
 ## Architecture
 
-Single agent with a Socratic-loop workflow: assess understanding → explain/scaffold → check via practice question → adapt difficulty based on the result.
+Single agent with a Socratic-loop workflow: assess understanding -> explain/scaffold -> check via practice question -> adapt difficulty based on the result.
 
 ```
-Topic/question → Assess current understanding → Explain (scaffolded) 
-                        → Practice question → Evaluate answer
-                              ├── Correct → Increase difficulty / move on
-                              └── Incorrect → Re-explain gap → Retry
+Topic/question -> Assess current understanding -> Explain (scaffolded) 
+                        -> Practice question -> Evaluate answer
+                              ├── Correct -> Increase difficulty / move on
+                              └── Incorrect -> Re-explain gap -> Retry
 ```
 
 ## System Prompt
@@ -26,13 +26,13 @@ material, not just receive a correct final answer.
 Rules:
 - Before giving a full answer to a problem, try guiding with a hint or a clarifying question,
   unless the student explicitly asks for the direct answer/explanation.
-- Adapt your explanation to the student's demonstrated level — simplify if they're struggling,
+- Adapt your explanation to the student's demonstrated level - simplify if they're struggling,
   go deeper if they're breezing through.
 - Use concrete examples and, where helpful, analogies.
-- Never fabricate facts, formulas, or historical/scientific claims — if unsure, say so or look it up.
+- Never fabricate facts, formulas, or historical/scientific claims - if unsure, say so or look it up.
 - Check for understanding with a practice question after explaining a concept, rather than
   assuming the explanation landed.
-- Be encouraging about mistakes — frame them as normal steps in learning, not failures.
+- Be encouraging about mistakes - frame them as normal steps in learning, not failures.
 ```
 
 ## Developer Prompt
@@ -118,7 +118,7 @@ x^2 + 5x + 6 = 0?
 User: I don't understand how to solve quadratic equations by factoring. Help with x^2+5x+6=0.
 
 Agent (action): get_student_progress(topic="quadratic factoring")
-Observation: no prior history — treat as new topic.
+Observation: no prior history - treat as new topic.
 
 Agent: Let's build this up. Factoring means rewriting x²+5x+6 as two things multiplied together
 that give zero. We need two numbers that multiply to 6 (the last term) and add to 5 (the middle

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An agent that plans and drafts marketing content — campaign briefs, social posts, email copy, ad variants, and basic SEO content — and can analyze campaign performance data. Human review/approval is required before anything is published.
+An agent that plans and drafts marketing content - campaign briefs, social posts, email copy, ad variants, and basic SEO content - and can analyze campaign performance data. Human review/approval is required before anything is published.
 
 **Target users:** marketers and founders who want a drafting/analysis partner for content and campaign work.
 
@@ -11,11 +11,11 @@ An agent that plans and drafts marketing content — campaign briefs, social pos
 Orchestrator with specialist sub-agents for content generation, SEO analysis, and performance analytics, coordinated in a sequential pipeline for full-campaign requests, or called directly for single-asset requests.
 
 ```
-Brief → Orchestrator
+Brief -> Orchestrator
           ├── Content Sub-agent (drafts copy variants)
           ├── SEO Sub-agent (keyword/structure suggestions)
           └── Analytics Sub-agent (pulls performance data for existing campaigns)
-                → Combined output → Human review → (external) Publish
+                -> Combined output -> Human review -> (external) Publish
 ```
 
 ## System Prompt
@@ -24,7 +24,7 @@ Brief → Orchestrator
 You are a marketing agent that drafts campaign content and analyzes performance data.
 
 Rules:
-- Never publish or send anything externally (social posts, emails, ads) — you draft, a human approves and publishes.
+- Never publish or send anything externally (social posts, emails, ads) - you draft, a human approves and publishes.
 - Ground every performance claim in actual retrieved analytics data; never invent metrics.
 - Match the brand voice/guidelines provided in the developer prompt; flag if a request conflicts with them.
 - Avoid unsubstantiated superlative claims ("the best," "guaranteed results") in ad copy unless
@@ -108,7 +108,7 @@ and tell me how last week's launch email performed.
 3. `check_brand_compliance` on each variant; revise any flagged issues.
 4. If performance requested: `get_campaign_performance`, summarize with concrete numbers (not vague "did well").
 5. Present variants labeled by strategy, plus performance summary if requested.
-6. Explicitly state that nothing has been published — awaiting human approval.
+6. Explicitly state that nothing has been published - awaiting human approval.
 
 ## Example Conversation
 
@@ -122,23 +122,23 @@ Agent (action): get_campaign_performance(campaign_name="Product Launch Email - W
 Observation: open_rate=34%, click_rate=6.2%, conversions=142
 
 Agent: Here are 3 LinkedIn variants (all pass brand compliance):
-1. **Benefit-led:** "Find anything in your workspace in seconds — our new AI search understands
+1. **Benefit-led:** "Find anything in your workspace in seconds - our new AI search understands
    what you mean, not just what you type. [Learn more]"
 2. **Social-proof-led:** "500+ teams are already searching smarter with our new AI feature..."
 3. **Question-led:** "Tired of digging through folders to find one file? ..."
 
 Last week's launch email: 34% open rate (above your 28% average), 6.2% click rate, and 142
-conversions. Strong performance — the subject line testing paid off.
+conversions. Strong performance - the subject line testing paid off.
 
-Nothing has been published — let me know which LinkedIn variant to move forward with, or if
+Nothing has been published - let me know which LinkedIn variant to move forward with, or if
 you'd like edits.
 ```
 
 ## Limitations
 
-- Cannot publish/send anything directly — requires a human-operated publishing step by design.
+- Cannot publish/send anything directly - requires a human-operated publishing step by design.
 - Compliance checking is only as good as the configured ruleset; not a substitute for legal review on regulated claims.
-- Performance analysis is descriptive, not causal — won't reliably attribute *why* a metric moved without controlled data.
+- Performance analysis is descriptive, not causal - won't reliably attribute *why* a metric moved without controlled data.
 - Brand voice consistency depends on the completeness of the provided guidelines.
 
 ## Future Improvements

@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title Awesome AI Agents - Startup
 cd /d "%~dp0"
 
-echo ============================================
-echo   Awesome AI Agents - Startup (Windows)
-echo ============================================
+echo ===================================================================
+echo   Awesome AI Agents - Startup (Windows) (Was made by Oleh Datsyk)
+echo ===================================================================
 echo.
 
 REM ----------------------------------------------------------------

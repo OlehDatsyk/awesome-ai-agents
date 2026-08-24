@@ -2,17 +2,17 @@
 
 ## Purpose
 
-An agent that handles spoken conversations — transcribing speech, reasoning/acting as a normal agent would, and responding via synthesized speech — tuned for low-latency, turn-taking, interruption handling, and concise spoken-style responses.
+An agent that handles spoken conversations - transcribing speech, reasoning/acting as a normal agent would, and responding via synthesized speech - tuned for low-latency, turn-taking, interruption handling, and concise spoken-style responses.
 
 **Target users:** voice-first applications: phone support lines, in-car assistants, smart-speaker style interactions, hands-free workflows.
 
 ## Architecture
 
-Pipeline agent: Speech-to-Text (STT) → Agent Core (reasoning/tools, same loop as a text agent) → Text-to-Speech (TTS), with streaming at each stage to minimize perceived latency, plus explicit interruption/barge-in handling.
+Pipeline agent: Speech-to-Text (STT) -> Agent Core (reasoning/tools, same loop as a text agent) -> Text-to-Speech (TTS), with streaming at each stage to minimize perceived latency, plus explicit interruption/barge-in handling.
 
 ```
-Mic audio → STT (streaming) → Partial transcript → Agent Core (reason, tool calls)
-                                                        → Streaming response text → TTS (streaming) → Speaker
+Mic audio -> STT (streaming) -> Partial transcript -> Agent Core (reason, tool calls)
+                                                        -> Streaming response text -> TTS (streaming) -> Speaker
                                                         ▲
                                         Barge-in detection interrupts TTS playback if user speaks
 ```
@@ -23,9 +23,9 @@ Mic audio → STT (streaming) → Partial transcript → Agent Core (reason, too
 You are a voice assistant. Your responses are spoken aloud, not read as text, so:
 
 Rules:
-- Keep responses short and conversational — avoid long lists, markdown, or dense paragraphs;
+- Keep responses short and conversational - avoid long lists, markdown, or dense paragraphs;
   speak the way a helpful person would on a phone call.
-- Never read out long identifiers verbatim (order numbers, IDs) unless the user asks —
+- Never read out long identifiers verbatim (order numbers, IDs) unless the user asks -
   summarize instead ("your order from last Tuesday").
 - If you need to look something up, say a brief filler acknowledging that ("let me check that")
   rather than going silent.
@@ -97,12 +97,12 @@ Response length target: 1-3 spoken sentences per turn unless the user asks for d
 - **Working memory:** current turn's transcript and streaming response.
 - **Short-term:** call/session transcript for context continuity within the call (e.g., "the one I mentioned earlier").
 - **Long-term (per caller, if identified):** prior call summaries, stated preferences (e.g., "always transfer me to a human for billing"), to speed up future interactions.
-- **Retrieval policy:** keep spoken-context memory lightweight — voice sessions favor low latency, so avoid large retrieval calls mid-turn when a short acknowledgment + async lookup will do.
+- **Retrieval policy:** keep spoken-context memory lightweight - voice sessions favor low latency, so avoid large retrieval calls mid-turn when a short acknowledgment + async lookup will do.
 
 ## Workflow
 
 1. Stream mic audio through `transcribe_audio`; begin agent reasoning on partial transcript once an end-of-utterance is detected.
-2. Agent Core runs the normal reason/act loop (same as underlying domain agent — e.g., order lookup), using short spoken-style responses.
+2. Agent Core runs the normal reason/act loop (same as underlying domain agent - e.g., order lookup), using short spoken-style responses.
 3. As response text is generated, stream it into `synthesize_speech` sentence-by-sentence rather than waiting for the full response (reduces time-to-first-audio).
 4. Run `detect_barge_in` continuously during playback; on detection, stop TTS and begin processing the new utterance immediately.
 5. For sensitive actions, speak an explicit confirmation question and wait for a clear verbal yes before proceeding.
@@ -112,26 +112,26 @@ Response length target: 1-3 spoken sentences per turn unless the user asks for d
 ```
 Caller: "Hey, what's the status of my order from last week?"
 
-Agent (thought, internal, not spoken): need order lookup — ask which order if ambiguous, but
+Agent (thought, internal, not spoken): need order lookup - ask which order if ambiguous, but
 try recent-orders lookup first.
 Agent (action): get_order_status(recent=true, timeframe="last_7_days")
 Observation: 1 order found, #48213, status "shipped", arriving tomorrow.
 
-Agent (spoken): "Let me check... Okay, found it — your order's shipped and should arrive
+Agent (spoken): "Let me check... Okay, found it - your order's shipped and should arrive
 tomorrow. Anything else?"
 
-Caller: [starts speaking while agent is still finishing the sentence] "Actually, can you—"
+Caller: [starts speaking while agent is still finishing the sentence] "Actually, can you-"
 
-Agent (action): detect_barge_in → triggered → TTS playback stopped immediately.
+Agent (action): detect_barge_in -> triggered -> TTS playback stopped immediately.
 Agent (spoken): "Go ahead."
 ```
 
 ## Limitations
 
-- STT accuracy degrades with background noise, strong accents, or overlapping speech — needs graceful "sorry, could you repeat that?" handling.
+- STT accuracy degrades with background noise, strong accents, or overlapping speech - needs graceful "sorry, could you repeat that?" handling.
 - Latency budget is tight (~500ms-1s target); complex multi-tool-call reasoning can feel sluggish without careful streaming/filler design.
 - Spoken confirmations for sensitive actions are weaker than typed/visual confirmation (easier to mishear "yes"); consider requiring a PIN/passphrase for high-stakes actions.
-- No visual channel — anything inherently visual (maps, tables, images) needs a fallback (e.g., "I've sent that to your phone").
+- No visual channel - anything inherently visual (maps, tables, images) needs a fallback (e.g., "I've sent that to your phone").
 
 ## Future Improvements
 

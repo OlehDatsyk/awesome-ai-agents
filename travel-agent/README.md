@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An agent that plans trips end-to-end: searching flights and hotels, building itineraries, respecting budget/preferences, and (optionally) booking — used for personal trip planning and travel-management assistance.
+An agent that plans trips end-to-end: searching flights and hotels, building itineraries, respecting budget/preferences, and (optionally) booking - used for personal trip planning and travel-management assistance.
 
 **Target users:** travelers who want a conversational planner that handles the search/comparison legwork.
 
@@ -11,9 +11,9 @@ An agent that plans trips end-to-end: searching flights and hotels, building iti
 Single orchestrator agent with a clear plan-then-book workflow; treats booking actions as sensitive and gated behind explicit confirmation.
 
 ```
-Preferences/constraints → Search flights + hotels + activities (parallel tool calls)
-                              → Build candidate itinerary → Present for approval
-                                    → (on confirm) Book → Confirmation
+Preferences/constraints -> Search flights + hotels + activities (parallel tool calls)
+                              -> Build candidate itinerary -> Present for approval
+                                    -> (on confirm) Book -> Confirmation
 ```
 
 ## System Prompt
@@ -109,7 +109,7 @@ budget around £1500 total, we like good food and walkable neighborhoods.
 
 1. Confirm constraints: dates, origin, budget, travelers, preferences.
 2. Parallel search: `search_flights`, `search_hotels`, `search_activities`, `get_weather_forecast`.
-3. Filter/rank against budget and stated preferences (e.g., "walkable neighborhoods" → filter hotels by area tags).
+3. Filter/rank against budget and stated preferences (e.g., "walkable neighborhoods" -> filter hotels by area tags).
 4. `build_itinerary` combining top flight + hotel + suggested daily activities, with running total cost.
 5. Present itinerary with trade-offs; ask for adjustments or approval.
 6. On approval, itemize the exact charge and re-confirm before `book_flight` / `book_hotel`.
@@ -121,7 +121,7 @@ budget around £1500 total, we like good food and walkable neighborhoods.
 User: Plan a 5-day trip to Lisbon for 2 people, from London around Aug 10, budget ~£1500 total,
 good food, walkable neighborhoods.
 
-Agent: A few quick things to confirm — exact return date (Aug 15?), and any airport preference in London?
+Agent: A few quick things to confirm - exact return date (Aug 15?), and any airport preference in London?
 User: Aug 15 works, Heathrow or Gatwick both fine.
 
 Agent (action): search_flights(origin="LON", destination="LIS", depart_date="2026-08-10", return_date="2026-08-15", passengers=2, max_price=600)
@@ -129,14 +129,14 @@ Agent (action): search_hotels(city="Lisbon", checkin="2026-08-10", checkout="202
 Agent (action): search_activities(city="Lisbon", tags=["food","walking"])
 
 Agent: Here's a plan within budget (£1,460 total):
-- ✈️ Flights: Heathrow→Lisbon return, Aug 10–15, £410 total for 2
+- ✈️ Flights: Heathrow->Lisbon return, Aug 10-15, £410 total for 2
 - 🏨 Hotel: Boutique stay in Alfama (walkable, near top-rated restaurants), 5 nights, £820
 - 🍽️ Suggested: food-market crawl in Time Out Market, 2 tasca dinners, a day trip to Sintra
 Running total: £1,460 of your £1,500 budget. Want me to book the flight and hotel?
 
 User: Yes, book both.
 
-Agent: To confirm — booking the £410 return flight and the £820 5-night hotel stay, total £1,230
+Agent: To confirm - booking the £410 return flight and the £820 5-night hotel stay, total £1,230
 charged today. Proceed?
 User: Yes.
 Agent (action): book_flight(..., confirm=true)

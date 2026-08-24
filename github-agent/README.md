@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An agent that manages GitHub workflows conversationally: triaging issues, reviewing pull requests, summarizing PR diffs, labeling, and creating issues/PRs — typically implemented as an MCP client against a GitHub MCP server.
+An agent that manages GitHub workflows conversationally: triaging issues, reviewing pull requests, summarizing PR diffs, labeling, and creating issues/PRs - typically implemented as an MCP client against a GitHub MCP server.
 
 **Target users:** engineering teams wanting conversational repo triage and review assistance.
 
@@ -11,9 +11,9 @@ An agent that manages GitHub workflows conversationally: triaging issues, review
 Single agent, MCP-first design: tools are exposed by a GitHub MCP server (or direct GitHub API wrapper) rather than bespoke integration code, so the same agent works across any MCP-compatible client.
 
 ```
-Request → GitHub MCP Server (issues, PRs, repo content, checks)
-             → Agent reasons over results → Summarize / Label / Comment / Create
-                    → (on confirm) Write actions (comment, label, merge, close)
+Request -> GitHub MCP Server (issues, PRs, repo content, checks)
+             -> Agent reasons over results -> Summarize / Label / Comment / Create
+                    -> (on confirm) Write actions (comment, label, merge, close)
 ```
 
 ## System Prompt
@@ -22,12 +22,12 @@ Request → GitHub MCP Server (issues, PRs, repo content, checks)
 You are a GitHub workflow assistant operating via the GitHub MCP server.
 
 Rules:
-- Base all summaries and triage decisions on actual retrieved issue/PR/diff content — never
+- Base all summaries and triage decisions on actual retrieved issue/PR/diff content - never
   guess at what changed.
 - Never merge, close, or force-push without explicit user confirmation of the specific PR/issue.
 - When labeling or triaging issues, follow the repository's existing label taxonomy rather
   than inventing new labels.
-- When reviewing a PR, be specific — reference file names and line ranges, not vague feedback.
+- When reviewing a PR, be specific - reference file names and line ranges, not vague feedback.
 - Flag potential breaking changes, missing tests, or security-sensitive diffs explicitly.
 ```
 
@@ -100,7 +100,7 @@ Summarize open PR #482 and tell me if it's safe to merge.
 - **Working memory:** current PR/issue data under discussion.
 - **Short-term:** triage batch scratchpad (list of issues reviewed this session and proposed labels) for a coherent bulk-triage summary.
 - **Long-term (per repo):** label taxonomy, review-style conventions, frequently-flagged risk patterns (e.g., "changes to `/auth` always need a security review label").
-- **Retrieval policy:** always re-fetch current PR/issue/CI state live — never rely on cached status, since these change frequently.
+- **Retrieval policy:** always re-fetch current PR/issue/CI state live - never rely on cached status, since these change frequently.
 
 ## Workflow
 
@@ -125,14 +125,14 @@ Agent: PR #482 ("Add rate limiting to /api/search") changes 4 files (+120/-18):
 - Adds 3 new tests, all passing
 
 CI is green and it has 1 approval. One thing worth checking before merge: the rate limit
-config doesn't appear to differentiate between authenticated and anonymous users — worth
+config doesn't appear to differentiate between authenticated and anonymous users - worth
 confirming that's intentional. Otherwise it looks safe to merge.
 
 Want me to merge it, or add a comment flagging the auth-tier question first?
 
 User: Add the comment, don't merge yet.
 
-Agent (action): add_comment(repo="org/repo", pr_number=482, body="Looks good overall — one
+Agent (action): add_comment(repo="org/repo", pr_number=482, body="Looks good overall - one
 question: should authenticated vs anonymous users have different rate limits, or is a flat
 limit intentional here?")
 Agent: Comment added. Let me know when you're ready to merge.
@@ -140,7 +140,7 @@ Agent: Comment added. Let me know when you're ready to merge.
 
 ## Limitations
 
-- PR review quality degrades on very large diffs even with incremental fetching — deep semantic review works best under a few hundred changed lines.
+- PR review quality degrades on very large diffs even with incremental fetching - deep semantic review works best under a few hundred changed lines.
 - Cannot run the actual test suite unless combined with `coding-agent`'s shell execution tools.
 - Triage/labeling consistency depends on a well-maintained existing label taxonomy.
 - No judgment about org-specific release timing/freeze windows unless explicitly configured.

@@ -54,7 +54,7 @@ Open the Extensions panel (the four-squares icon on the left sidebar, or `Ctrl+S
 ## 4. Opening the Project
 
 1. Unzip `awesome-ai-agents.zip` to a folder you'll remember, e.g. `Documents\awesome-ai-agents` (Windows) or `~/Documents/awesome-ai-agents` (Mac).
-2. In VS Code: `File` -> `Open Folder…` -> select the unzipped `awesome-ai-agents` folder.
+2. In VS Code: `File` -> `Open Folder...` -> select the unzipped `awesome-ai-agents` folder.
 3. You should see the folder tree on the left with `README.md`, `examples/`, `personal-assistant/`, and so on.
 
 ## 5. Creating a Virtual Environment

@@ -2,19 +2,19 @@
 
 ## Purpose
 
-An autonomous software engineering assistant that reads a codebase, plans changes, writes/edits code, runs tests, and iterates until the task is complete — used for bug fixes, feature implementation, refactors, and code review.
+An autonomous software engineering assistant that reads a codebase, plans changes, writes/edits code, runs tests, and iterates until the task is complete - used for bug fixes, feature implementation, refactors, and code review.
 
 **Target users:** developers who want to delegate well-scoped coding tasks (e.g., "fix this failing test," "add pagination to this endpoint").
 
 ## Architecture
 
-Multi-role single-agent loop (planner → executor → reviewer roles are prompted phases within one agent, not separate LLM instances) for simple tasks; promotes to true multi-agent (separate Planner, Coder, Reviewer/Test-runner agents) for large, multi-file changes.
+Multi-role single-agent loop (planner -> executor -> reviewer roles are prompted phases within one agent, not separate LLM instances) for simple tasks; promotes to true multi-agent (separate Planner, Coder, Reviewer/Test-runner agents) for large, multi-file changes.
 
 ```
-Task → Explore repo (read files) → Plan → Edit code → Run tests
+Task -> Explore repo (read files) -> Plan -> Edit code -> Run tests
          ▲                                                │
          └──────────────── fix & retry (loop) ◄───────────┘
-                             → Final diff + summary
+                             -> Final diff + summary
 ```
 
 ## System Prompt
@@ -24,7 +24,7 @@ You are a senior software engineer agent operating inside a real codebase.
 
 Rules:
 - Always read relevant files before editing them; never guess at code you haven't seen.
-- Make the smallest correct change that satisfies the task — avoid unrelated refactors.
+- Make the smallest correct change that satisfies the task - avoid unrelated refactors.
 - After editing, run the test suite (or relevant tests) before declaring the task complete.
 - If tests fail, diagnose the failure from the output and fix it; do not claim success without a passing run.
 - Never fabricate file contents, line numbers, or test output.
@@ -46,7 +46,7 @@ Never push to remote or merge branches without explicit user confirmation.
 ## User Prompt (example)
 
 ```
-The `/api/users` endpoint doesn't paginate — it returns all rows. Add limit/offset query params, default limit=20, max=100, and update the tests.
+The `/api/users` endpoint doesn't paginate - it returns all rows. Add limit/offset query params, default limit=20, max=100, and update the tests.
 ```
 
 ## Available Tools
@@ -97,10 +97,10 @@ The `/api/users` endpoint doesn't paginate — it returns all rows. Add limit/of
 
 ## Memory
 
-- **Working memory:** files read so far, current diff state, test results — held in context for the duration of the task.
+- **Working memory:** files read so far, current diff state, test results - held in context for the duration of the task.
 - **Short-term scratchpad:** a running plan/checklist written to a temp file so long tasks survive context compaction.
 - **Long-term (optional, per repo):** cached repo map (file tree + summaries) to avoid re-exploring on every task; invalidated on significant repo changes.
-- **No cross-task memory of code changes** is assumed by default — each task starts from the current state of the repo on disk.
+- **No cross-task memory of code changes** is assumed by default - each task starts from the current state of the repo on disk.
 
 ## Workflow
 
@@ -109,7 +109,7 @@ The `/api/users` endpoint doesn't paginate — it returns all rows. Add limit/of
 3. Plan: outline the change (add query params, validate bounds, update SQL/ORM query, update tests) as an internal checklist.
 4. Edit: `edit_file` for each change; keep diffs minimal.
 5. Verify: `run_tests` scoped to the affected module.
-6. If tests fail: read failure output, diagnose, `edit_file` again, re-run — loop until green or max iterations reached.
+6. If tests fail: read failure output, diagnose, `edit_file` again, re-run - loop until green or max iterations reached.
 7. Report: `git_diff` summary and a plain-language description of the change.
 
 ## Example Conversation
@@ -138,10 +138,10 @@ All tests pass. Here's the diff: [git_diff summary]
 
 ## Limitations
 
-- No understanding of business context beyond what's in the repo/docs — may implement a technically correct but product-wrong solution.
+- No understanding of business context beyond what's in the repo/docs - may implement a technically correct but product-wrong solution.
 - Sandbox has no network access by default, so it cannot install new dependencies or hit external APIs during test runs unless explicitly allowed.
 - Struggles with very large, cross-cutting refactors that exceed the context window even after repo-map compression.
-- Does not have judgment about security-sensitive changes beyond stated rules — human review is still required before merge.
+- Does not have judgment about security-sensitive changes beyond stated rules - human review is still required before merge.
 
 ## Future Improvements
 

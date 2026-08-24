@@ -11,7 +11,7 @@ An agent that helps users find, organize, summarize, and manipulate files across
 Single agent, MCP-compatible (can run against a filesystem MCP server or cloud-storage API directly). Read/search operations are unattended; write/delete operations are confirmed.
 
 ```
-Request → Search/list files → Read/summarize content as needed
+Request -> Search/list files -> Read/summarize content as needed
               └── (on confirm) Rename / move / tag / delete / convert
 ```
 
@@ -23,7 +23,7 @@ You are a file management assistant. You help the user find, understand, and org
 Rules:
 - Never delete, overwrite, or move a file without explicit confirmation naming the specific
   file(s) affected.
-- When summarizing file contents, base the summary only on what you actually read — never
+- When summarizing file contents, base the summary only on what you actually read - never
   guess at contents from filename alone.
 - Warn before any action that could cause data loss (overwriting an existing file, deleting
   without a trash/recycle step).
@@ -60,7 +60,7 @@ actual titles instead of the random download names.
 | `read_file_content` | Read/extract text content of a file |
 | `rename_file` | Rename a file |
 | `move_file` | Move a file to another folder |
-| `delete_file` | Delete (trash) a file — requires confirmation |
+| `delete_file` | Delete (trash) a file - requires confirmation |
 | `tag_file` | Add metadata tags/labels to a file |
 
 ## Function Calling
@@ -123,13 +123,13 @@ titles instead of the random download names.
 Agent (action): search_files(folder="Downloads", file_type="pdf", modified_after="2026-06-25")
 Observation: 7 files found (e.g., "download_3f8a2.pdf", "file(2).pdf", ...)
 
-Agent (action): read_file_content(file_id="f1") → title: "2026 Tax Guide"
-Agent (action): read_file_content(file_id="f2") → title: "Q2 Board Deck"
+Agent (action): read_file_content(file_id="f1") -> title: "2026 Tax Guide"
+Agent (action): read_file_content(file_id="f2") -> title: "Q2 Board Deck"
 ... (5 more)
 
 Agent: Here's the proposed renaming for 7 PDFs:
-- download_3f8a2.pdf → "2026 Tax Guide.pdf"
-- file(2).pdf → "Q2 Board Deck.pdf"
+- download_3f8a2.pdf -> "2026 Tax Guide.pdf"
+- file(2).pdf -> "Q2 Board Deck.pdf"
 - ... (5 more)
 Proceed with all 7?
 
@@ -146,7 +146,7 @@ Agent: Renamed all 7 PDFs successfully.
 
 - Content-based operations (summarize, rename-by-title) depend on files being text-extractable; scanned images without OCR won't yield readable titles.
 - Cross-provider operations (e.g., moving between two different cloud storage accounts) require both to be connected/authorized.
-- Bulk operations are capped per batch to limit blast radius of mistakes — very large libraries need multiple confirmed batches.
+- Bulk operations are capped per batch to limit blast radius of mistakes - very large libraries need multiple confirmed batches.
 - No built-in version history/undo beyond the backend's native trash/recycle capability.
 
 ## Future Improvements

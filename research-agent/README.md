@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An agent that researches a topic across the web and/or private documents, synthesizes findings, and produces a cited summary or report — used for market research, literature review, competitive analysis, and due diligence.
+An agent that researches a topic across the web and/or private documents, synthesizes findings, and produces a cited summary or report - used for market research, literature review, competitive analysis, and due diligence.
 
 **Target users:** analysts, founders, students, and anyone needing a sourced synthesis rather than a single-shot answer.
 
@@ -11,9 +11,9 @@ An agent that researches a topic across the web and/or private documents, synthe
 Orchestrator-worker multi-agent pattern: a lead "Research Lead" agent decomposes the question into sub-questions, dispatches parallel "Search Worker" calls, then a "Synthesizer" pass merges and cites findings.
 
 ```
-Query → Decompose into sub-questions
+Query -> Decompose into sub-questions
            ├── Search Worker 1 (sub-question A) ─┐
-           ├── Search Worker 2 (sub-question B) ─┼─→ Synthesize → Cited Report
+           ├── Search Worker 2 (sub-question B) ─┼─-> Synthesize -> Cited Report
            └── Search Worker N (sub-question N) ─┘
 ```
 
@@ -105,7 +105,7 @@ commercial production, and what are the main remaining technical hurdles?
 - **Working memory:** current sub-question results, held until synthesis.
 - **Short-term scratchpad:** a running source list (URL, title, retrieved date, key claim) to avoid duplicate fetches and support citation compilation.
 - **Long-term (optional):** a per-user/org research cache of previously fetched sources, keyed by URL with a TTL, to reduce redundant fetches across sessions.
-- **No long-term memory of report content** by default — each report is generated fresh, though prior reports can be indexed into `search_documents` if the user wants continuity.
+- **No long-term memory of report content** by default - each report is generated fresh, though prior reports can be indexed into `search_documents` if the user wants continuity.
 
 ## Workflow
 
@@ -119,7 +119,7 @@ commercial production, and what are the main remaining technical hurdles?
 ## Example Conversation
 
 ```
-User: Research the current state of solid-state EV batteries — closest companies to
+User: Research the current state of solid-state EV batteries - closest companies to
 production and remaining hurdles.
 
 Agent (thought): Two sub-questions: (1) leading companies & timelines, (2) technical hurdles.
@@ -127,10 +127,10 @@ Agent (action): web_search("solid-state EV battery commercialization 2026")
 Agent (action): web_fetch(url of most relevant industry report)
 Agent (action): web_search("solid-state battery technical challenges dendrite")
 Agent (action): web_fetch(url of technical explainer)
-Agent (thought): I have enough to synthesize; sources partially disagree on timelines — note that.
+Agent (thought): I have enough to synthesize; sources partially disagree on timelines - note that.
 Agent (action): compile_report(title="Solid-State EV Batteries: 2026 Status", sections=[...])
 
-Agent: Here's a summary — full report below.
+Agent: Here's a summary - full report below.
 **Leading companies:** [Company A] and [Company B] report pilot-line production,
 though independent analysts differ on 2027 vs 2029 mass-production estimates.
 **Main hurdles:** dendrite formation at the anode interface and manufacturing yield at scale

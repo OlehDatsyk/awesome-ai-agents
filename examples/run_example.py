@@ -59,7 +59,7 @@ def list_todos() -> str:
 )
 def delete_todo(text: str, confirm: bool) -> str:
     if not confirm:
-        return "Deletion requires confirm=true — did not delete."
+        return "Deletion requires confirm=true - did not delete."
     todos = long_term.get("todos", [])
     new_todos = [t for t in todos if t["text"] != text]
     long_term.set("todos", new_todos)

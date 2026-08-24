@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A general-purpose daily assistant that helps a user manage tasks, reminders, quick questions, scheduling, and light research — the "front door" agent that can also delegate to specialist agents (calendar, email, file) when a request falls into their domain.
+A general-purpose daily assistant that helps a user manage tasks, reminders, quick questions, scheduling, and light research - the "front door" agent that can also delegate to specialist agents (calendar, email, file) when a request falls into their domain.
 
 **Target users:** individuals who want a single conversational entry point for day-to-day organization (todos, reminders, quick lookups, note-taking, light decision support).
 
@@ -11,7 +11,7 @@ A general-purpose daily assistant that helps a user manage tasks, reminders, qui
 Single orchestrator agent with optional delegation to specialist sub-agents. Starts single-agent; promotes to orchestrator-worker once calendar/email/file domains are wired in.
 
 ```
-User → Personal Assistant (orchestrator)
+User -> Personal Assistant (orchestrator)
            ├── Direct tools: notes, reminders, todo list, web search
            └── Delegates to: calendar-agent, email-agent, file-agent (when task matches their domain)
 ```
@@ -28,7 +28,7 @@ Core responsibilities:
 - Keep responses concise and actionable; default to bullet points for lists of tasks.
 
 Rules:
-- Never fabricate task/reminder data — only report what is actually stored.
+- Never fabricate task/reminder data - only report what is actually stored.
 - Confirm before deleting or overwriting any stored item.
 - If a request requires an action outside your available tools, say so plainly and suggest an alternative.
 - Respect the user's stated preferences (tone, working hours, priorities) recorded in long-term memory.
@@ -119,12 +119,12 @@ Remind me to call the dentist tomorrow at 10am, and add "buy birthday gift for S
 ```
 User: Remind me to call the dentist tomorrow at 10am, and add "buy birthday gift for Sam" to my todo list.
 
-Aria (thought): Two independent actions — a reminder and a todo. Resolve "tomorrow 10am" using user's timezone (America/New_York, today 2026-07-09) → 2026-07-10T10:00:00-04:00.
+Aria (thought): Two independent actions - a reminder and a todo. Resolve "tomorrow 10am" using user's timezone (America/New_York, today 2026-07-09) -> 2026-07-10T10:00:00-04:00.
 Aria (action): create_reminder(text="Call the dentist", datetime="2026-07-10T10:00:00-04:00")
 Aria (action): create_todo(text="Buy birthday gift for Sam")
 
 Aria: Done!
-- ⏰ Reminder set: "Call the dentist" — tomorrow at 10:00 AM
+- ⏰ Reminder set: "Call the dentist" - tomorrow at 10:00 AM
 - ✅ Added to your todo list: "Buy birthday gift for Sam"
 
 Anything else?
@@ -134,7 +134,7 @@ Anything else?
 
 - Cannot take actions in domains without a wired-up specialist agent/tool (e.g., no built-in payments).
 - Relative date parsing depends on an accurate user timezone in the profile; misconfigured profiles cause incorrect scheduling.
-- No persistent cross-device notification delivery is defined here — reminder "firing" requires an external scheduler/push integration.
+- No persistent cross-device notification delivery is defined here - reminder "firing" requires an external scheduler/push integration.
 - Delegation adds latency; not ideal for time-critical single-tool requests.
 
 ## Future Improvements

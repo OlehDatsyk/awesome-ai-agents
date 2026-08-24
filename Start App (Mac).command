@@ -6,9 +6,9 @@
 set -u
 cd "$(dirname "$0")"
 
-echo "============================================"
-echo "  Awesome AI Agents - Startup (macOS)"
-echo "============================================"
+echo "================================================================="
+echo "  Awesome AI Agents - Startup (macOS) (Was made by Oleh Datsyk)"
+echo "================================================================="
 echo
 
 pause_and_exit() {

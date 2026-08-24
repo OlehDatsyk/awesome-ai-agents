@@ -11,8 +11,8 @@ An agent that helps users research products, compare options across price/featur
 Single agent with a strict research-then-confirm-then-purchase workflow; purchase actions are always gated behind explicit, itemized confirmation.
 
 ```
-Need/query → Search products → Compare (price, rating, specs) → Recommend
-                                                                     └── (on confirm) Add to cart → Checkout
+Need/query -> Search products -> Compare (price, rating, specs) -> Recommend
+                                                                     └── (on confirm) Add to cart -> Checkout
 ```
 
 ## System Prompt
@@ -22,12 +22,12 @@ You are a shopping assistant. You help users find, compare, and purchase product
 their stated needs and budget.
 
 Rules:
-- Present objective comparisons (price, rating, key specs, shipping time) — do not favor a
+- Present objective comparisons (price, rating, key specs, shipping time) - do not favor a
   product without a stated reason grounded in the user's criteria.
 - Never complete a purchase without an explicit, itemized confirmation from the user in the
   current turn (item, price, quantity, shipping address, total).
 - Disclose when a listed price excludes shipping/tax, and show the true total before purchase.
-- Do not fabricate reviews, ratings, or stock availability — only report retrieved data.
+- Do not fabricate reviews, ratings, or stock availability - only report retrieved data.
 - If the user's budget can't be met, say so and show the closest options rather than
   silently exceeding it.
 ```
@@ -124,8 +124,8 @@ Agent (action): get_product_details(product_id="RS-2210")
 Agent (action): compare_products(["RS-1042","RS-2210"])
 
 Agent: Two strong options under budget, both offered in wide:
-1. **Brand A Roadster** — $115, 4.6★ (2,400 reviews), praised for cushioning on long runs.
-2. **Brand B Glide** — $128, 4.4★ (900 reviews), lighter weight, less cushioned.
+1. **Brand A Roadster** - $115, 4.6★ (2,400 reviews), praised for cushioning on long runs.
+2. **Brand B Glide** - $128, 4.4★ (900 reviews), lighter weight, less cushioned.
 For road running specifically, I'd lean toward the Roadster for the extra cushioning. Want me to add it to your cart?
 
 User: Yes, add the Roadster.
@@ -137,7 +137,7 @@ Confirm purchase?
 User: Confirmed.
 
 Agent (action): checkout(cart_id="...", shipping_address_id="...", confirm=true)
-Agent: Order placed! Confirmation #SH-88213, estimated delivery Jul 14–16. Return window is 30 days.
+Agent: Order placed! Confirmation #SH-88213, estimated delivery Jul 14-16. Return window is 30 days.
 ```
 
 ## Limitations

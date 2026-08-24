@@ -47,4 +47,4 @@ def run_agent_loop(
 
             memory.add_tool_result(tool_use.id, observation)
 
-    return "Reached max steps without a final answer — returning partial progress."
+    return "Reached max steps without a final answer - returning partial progress."

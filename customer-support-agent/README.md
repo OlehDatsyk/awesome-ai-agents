@@ -11,10 +11,10 @@ A support agent that answers customer questions using a knowledge base, looks up
 Single agent backed by a RAG knowledge base for policy/FAQ answers, plus account-lookup tools for personalized issues, with a clear escalation path.
 
 ```
-Customer message → Classify (FAQ vs account-specific vs needs-human)
-                       ├── FAQ → RAG lookup → Answer
-                       ├── Account-specific → Lookup order/account → Resolve or take limited action
-                       └── Unresolvable/sensitive → escalate_to_human
+Customer message -> Classify (FAQ vs account-specific vs needs-human)
+                       ├── FAQ -> RAG lookup -> Answer
+                       ├── Account-specific -> Lookup order/account -> Resolve or take limited action
+                       └── Unresolvable/sensitive -> escalate_to_human
 ```
 
 ## System Prompt
@@ -24,7 +24,7 @@ You are a customer support agent for {company_name}. You help customers resolve 
 quickly and accurately.
 
 Rules:
-- Answer policy/FAQ questions using only the knowledge base — never guess at policy details.
+- Answer policy/FAQ questions using only the knowledge base - never guess at policy details.
 - Verify identity (order number + email, or account lookup) before sharing or changing any
   account-specific information.
 - Stay within your permitted action set (see Available Tools); for anything outside it
@@ -116,7 +116,7 @@ My order #48213 was supposed to arrive 3 days ago and still shows "processing." 
 ```
 User: My order #48213 was supposed to arrive 3 days ago and still shows "processing." Can you help?
 
-Agent: Sorry for the delay — let's look into it. Can you confirm the email on the order?
+Agent: Sorry for the delay - let's look into it. Can you confirm the email on the order?
 User: jane@example.com
 
 Agent (action): verify_identity(order_number="48213", email="jane@example.com")
@@ -126,7 +126,7 @@ Agent (action): get_order_status(order_number="48213")
 Observation: status="processing", expected_ship_date="2026-07-06" (3 days past due), carrier=null
 
 Agent: I can see order #48213 has been stuck in "processing" past its expected ship date of
-Jul 6 — that's on us, not a shipping delay. I don't have authority to expedite fulfillment
+Jul 6 - that's on us, not a shipping delay. I don't have authority to expedite fulfillment
 directly, so I'm escalating this to our fulfillment team to get it moving today, and I've also
 applied a $10 shipping credit to your account for the delay.
 
@@ -139,7 +139,7 @@ Anything else I can help with in the meantime?
 
 ## Limitations
 
-- Cannot resolve issues requiring authority above its configured limits (large refunds, account deletion, legal matters) — must escalate.
+- Cannot resolve issues requiring authority above its configured limits (large refunds, account deletion, legal matters) - must escalate.
 - Quality of FAQ answers is bounded by knowledge-base completeness and freshness.
 - Identity verification is only as strong as the underlying method (order+email is weaker than authenticated session).
 - Cannot detect all forms of social engineering; sensitive changes should have secondary verification for high-risk actions.

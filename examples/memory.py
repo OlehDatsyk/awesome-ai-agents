@@ -5,7 +5,7 @@ import os
 
 
 class WorkingMemory:
-    """Holds the current conversation's message list — cleared each new session."""
+    """Holds the current conversation's message list - cleared each new session."""
 
     def __init__(self):
         self.messages: list[dict] = []

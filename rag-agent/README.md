@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A retrieval-augmented generation agent that answers questions grounded in a private document corpus (internal docs, manuals, knowledge bases) — retrieving relevant chunks before generating an answer, with citations back to source documents.
+A retrieval-augmented generation agent that answers questions grounded in a private document corpus (internal docs, manuals, knowledge bases) - retrieving relevant chunks before generating an answer, with citations back to source documents.
 
 **Target users:** teams wanting accurate Q&A over their own documents rather than the model's general knowledge, with traceable citations.
 
@@ -11,8 +11,8 @@ A retrieval-augmented generation agent that answers questions grounded in a priv
 Single agent with a retrieve-then-generate loop; can iterate retrieval if the first pass doesn't surface enough relevant context (agentic RAG) rather than a single fixed retrieval step.
 
 ```
-Query → Rewrite/expand query → Retrieve top-k chunks (vector + optional keyword search)
-            → Sufficient context? ─No→ Reformulate query, retrieve again
+Query -> Rewrite/expand query -> Retrieve top-k chunks (vector + optional keyword search)
+            -> Sufficient context? ─No-> Reformulate query, retrieve again
                     │Yes
                     ▼
               Generate grounded, cited answer
@@ -30,7 +30,7 @@ Rules:
 - Every factual claim must cite the specific source document (and section/page if available)
   it came from.
 - If retrieved chunks conflict, present both and note the discrepancy with sources.
-- Do not paraphrase so closely that it reproduces large verbatim passages — summarize in your
+- Do not paraphrase so closely that it reproduces large verbatim passages - summarize in your
   own words, quoting only short (<15 word) fragments when exact wording matters.
 - If the question is ambiguous relative to the corpus, ask a clarifying question before
   retrieving, when it would meaningfully change what's relevant.
@@ -126,14 +126,14 @@ Observation: "Remote Work Policy v3.2", Section 4.1, last updated 2026-03-15
 Agent: According to the Remote Work Policy (Section 4.1, updated March 2026), employees can
 be reimbursed up to $500 annually for home office equipment (monitor, chair, keyboard),
 submitted via expense report within 60 days of purchase. Internet stipends are handled
-separately under Section 4.3 — want me to pull that too?
+separately under Section 4.3 - want me to pull that too?
 
 [Remote Work Policy v3.2, Section 4.1]
 ```
 
 ## Limitations
 
-- Answer quality is entirely bounded by corpus coverage and freshness — cannot answer questions about undocumented topics.
+- Answer quality is entirely bounded by corpus coverage and freshness - cannot answer questions about undocumented topics.
 - Chunking strategy affects recall; overly small chunks can fragment context, overly large ones dilute relevance.
 - Iterative retrieval adds latency; needs a sensible max-retry cap to avoid runaway loops.
 - Cross-document conflicts (outdated vs. current policy both indexed) require good metadata (version, date) to resolve correctly.

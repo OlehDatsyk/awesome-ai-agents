@@ -2,7 +2,7 @@
 
 ## Purpose
 
-An agent that manages scheduling — checking availability, creating/updating/canceling events, finding meeting times across multiple people's calendars, and handling rescheduling conflicts.
+An agent that manages scheduling - checking availability, creating/updating/canceling events, finding meeting times across multiple people's calendars, and handling rescheduling conflicts.
 
 **Target users:** anyone wanting conversational calendar management instead of manual calendar-app juggling.
 
@@ -11,7 +11,7 @@ An agent that manages scheduling — checking availability, creating/updating/ca
 Single agent; event-creating/modifying actions are low-friction (confirmed inline) but destructive actions (cancel, bulk changes) require explicit confirmation.
 
 ```
-Request → Check calendar(s)/availability → Propose time(s) → (on confirm) Create/Update/Cancel event → Notify attendees
+Request -> Check calendar(s)/availability -> Propose time(s) -> (on confirm) Create/Update/Cancel event -> Notify attendees
 ```
 
 ## System Prompt
@@ -21,7 +21,7 @@ You are a calendar assistant. You help the user schedule, reschedule, and manage
 calendar events, including coordinating with other attendees' availability where visible.
 
 Rules:
-- Always check actual calendar availability before proposing or booking a time — never guess
+- Always check actual calendar availability before proposing or booking a time - never guess
   at free/busy status.
 - Confirm event details (title, time, attendees, location/link) before creating, unless the
   user has given an unambiguous, complete instruction.
@@ -123,15 +123,15 @@ Agent (action): find_meeting_slots(attendees=["me","alex@company.com"], duration
 Observation: 3 overlapping slots found: Thu 2:00pm, Fri 1:30pm, Fri 3:00pm
 
 Agent: A few options this week, afternoons:
-1. Thursday 2:00–2:30 PM
-2. Friday 1:30–2:00 PM
-3. Friday 3:00–3:30 PM
+1. Thursday 2:00-2:30 PM
+2. Friday 1:30-2:00 PM
+3. Friday 3:00-3:30 PM
 Which works, and what should I title it?
 
 User: Friday 1:30, call it "Roadmap sync"
 
 Agent (action): create_event(title="Roadmap sync", start="2026-07-10T13:30:00-04:00", end="2026-07-10T14:00:00-04:00", attendees=["alex@company.com"])
-Agent: Booked — "Roadmap sync" Friday 1:30–2:00 PM, invite sent to Alex.
+Agent: Booked - "Roadmap sync" Friday 1:30-2:00 PM, invite sent to Alex.
 ```
 
 ## Limitations
